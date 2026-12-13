@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lasern mit KI</title>
+<meta name="description" content="Basis-Prompt und Anleitung: eigene Holz-Ornamente mit KI entwerfen und lasern.">
+<style>
+:root{--bg:#1d1612;--panel:#2a201a;--wood:#e2c092;--wood-d:#b8895a;--ink:#f6ecdf;--muted:#c9b8a5;--red:#c8202c;--line:#4a3a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+header .kicker{color:var(--wood);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600}
+h1{font-family:Cambria,Georgia,serif;font-size:clamp(34px,8vw,52px);line-height:1.05;margin:.2em 0 .35em}
+h1 em{color:var(--wood);font-style:normal}
+.lead{color:var(--muted);font-size:18px;max-width:34em}
+figure{margin:26px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--muted);padding:8px 12px;background:var(--panel)}
+h2{font-family:Cambria,Georgia,serif;font-size:26px;margin:40px 0 12px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:14px 14px 14px 64px;margin:10px 0;background:var(--panel);border-radius:12px}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--wood);color:#3a2616;font-weight:700;display:grid;place-items:center}
+ol.steps b{display:block;color:var(--ink)}
+ol.steps span{color:var(--muted)}
+.promptbox{background:#120d0a;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--panel)}
+.bar small{color:var(--muted)}
+button,.btn{appearance:none;border:0;border-radius:999px;padding:10px 18px;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+button{background:var(--red);color:#fff}
+.btn{background:transparent;color:var(--wood);border:1px solid var(--wood-d)}
+pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#efe3d3;max-height:460px;overflow:auto}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.rule{background:var(--panel);border-radius:12px;padding:14px}
+.rule .n{font-family:Cambria,Georgia,serif;font-size:30px;color:var(--wood);line-height:1}
+.rule p{margin:.35em 0 0;color:var(--muted);font-size:15px}
+.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.contact{margin-top:40px;padding:20px;border-radius:14px;background:var(--wood);color:#3a2616}
+.contact h2{margin:0 0 6px;color:#3a2616}
+footer{margin-top:40px;color:var(--muted);font-size:13px}
+a{color:var(--wood)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Lasern mit KI</div>
+<h1>Dein Motiv.<br><em>Dein Holz.</em></h1>
+<p class="lead">Mit einem guten Prompt entwirft eine KI dir eine fertige Laserdatei – zum Beispiel deine Stadt als Weihnachtskugel. Hier findest du den Basis-Prompt und die wichtigsten Schritte.</p>
+</header>
+
+<figure>
+<img src="beispiel/vorschau-staedtekugeln.jpg" alt="Drei gelaserte Holzkugeln mit den Silhouetten von Nürnberg, Regensburg und Neumarkt und der Gravur Xmas 2026" width="1450" height="850">
+<figcaption>Beispiel: Städtekugeln Nürnberg, Regensburg und Neumarkt, Entwurf mit KI</figcaption>
+</figure>
+
+<h2>So gehst du vor</h2>
+<ol class="steps">
+<li><b>Prompt holen</b><span>Kopiere den Basis-Prompt unten oder lade ihn als Datei herunter.</span></li>
+<li><b>Ausfüllen und starten</b><span>Trag Motiv, Form, Text, Größe und Material ein. Füge alles in eine KI ein, gern mit einem Foto als Vorlage.</span></li>
+<li><b>KI zeichnet</b><span>Du bekommst eine SVG-Laserdatei und ein PNG-Vorschaubild.</span></li>
+<li><b>Prüfen und nachbessern</b><span>Sag der KI einfach, was nicht passt: „Die Burg muss höher.“ „Mehr Gravur.“</span></li>
+<li><b>Lasern</b><span>SVG in die Lasersoftware laden. Gelasert wird nur zusammen mit einer Lehrkraft.</span></li>
+</ol>
+
+<h2>Der Basis-Prompt</h2>
+<div class="promptbox">
+<div class="bar"><small>Felder in [eckigen Klammern] ausfüllen</small>
+<div><button id="copy" type="button">Prompt kopieren</button> <a class="btn" href="basis-prompt.md" download>Als Datei</a></div></div>
+<pre id="prompt">Du bist mein Design-Assistent für Laserschneiden. Entwirf ein Holz-Ornament für einen Laser (Schneiden + Gravieren).
+
+**Mein Vorhaben**
+- Motiv: [z. B. Stadtsilhouette meiner Stadt mit den 3–5 bekanntesten Gebäuden]
+- Form / Rahmen: [z. B. Weihnachtskugel mit Öse | Stern | Kreis | Herz | frei]
+- Text als Gravur: [z. B. „Roth · Xmas 2026“ – oder: kein Text]
+- Größe: [z. B. ca. 70 × 90 mm]
+- Material: [z. B. 3 mm Pappelsperrholz / Basswood]
+- Foto oder Skizze als Vorlage: [ja, lade ich hoch | nein]
+
+**Was du lieferst**
+1. Eine **Laserdatei als SVG**. Maße im SVG-Kopf in Millimetern, die Datei in Originalgröße.
+   - Schnittlinien: nur Konturen, Strichfarbe Rot (#FF0000), Strichstärke 0,1 mm, keine Füllung.
+   - Gravur: geschlossene Flächen, schwarz gefüllt (#000000). Text in Pfade umwandeln, damit keine Schriftart nötig ist.
+2. Ein **Vorschaubild als PNG**, das zeigt, wie das fertige Holzteil aussieht (Holzoptik, gravierte Stellen dunkler).
+3. Eine **kurze Liste**: Was ist drauf? Wo hast du vereinfacht?
+
+**Regeln für die Laserdatei**
+- Das Teil ist **ein zusammenhängendes Stück**. Alles hängt am Rahmen oder am Boden. Frei schwebende Elemente (z. B. Sterne) bekommen mindestens 1 mm breite Stege.
+- **Kleinste Ausschnitte** (Fenster usw.) mindestens 1,0 mm breit, **dünnste Stege** mindestens 1,0 mm (bei 3 mm Holz).
+- Keine nadelfeinen Spitzen: Turm- und Sternspitzen stumpf oder mit kleiner Kugel enden lassen.
+- Ausschnitte mit Innenteil (wie bei „O“, „A“, „6“) fallen heraus. Text deshalb gravieren, nicht schneiden.
+- Aufhängung: Loch mindestens 4 mm, rundherum mindestens 2 mm Material.
+- Keine doppelten Linien, keine offenen Konturen.
+
+**Gestaltung**
+- Wenn du im Internet suchen kannst: Wahrzeichen nachschlagen und so stilisieren, dass man sie erkennt. Höhen wie in der echten Silhouette – was in echt am höchsten wirkt, ist auch im Entwurf am höchsten.
+- Eigenes Design: keine Logos, Marken, Comicfiguren und keine kopierten fremden Vorlagen.
+- Gravur sparsam als Detail einsetzen, z. B. Fachwerk, Dachziegel, Wasserwellen.
+
+**Arbeitsweise**
+- Wenn du Code ausführen kannst: Zeichne mit Code. Prüfe automatisch, ob das Teil zusammenhängt und ob alle Stege und Ausschnitte mindestens 1 mm haben. Sag mir das Ergebnis.
+- Wenn du keinen Code ausführen kannst: Gib den SVG-Code vollständig aus, damit ich ihn als `.svg` speichern kann.
+- Frag nur nach, wenn etwas Wichtiges fehlt. Danach verbessern wir Schritt für Schritt (z. B. „Burg höher“, „Fenster größer“, „mehr Gravur“).</pre>
+</div>
+
+<h2>Die drei Laser-Regeln</h2>
+<div class="rules">
+<div class="rule"><div class="n">1 Teil</div><p>Alles hängt zusammen – sonst fällt dein Motiv beim Schneiden heraus.</p></div>
+<div class="rule"><div class="n">≥ 1 mm</div><p>Kleinste Fenster und dünnste Stege bei 3 mm Holz. Feiner verbrennt es.</p></div>
+<div class="rule"><div class="n">Rot / Schwarz</div><p><span class="swatch" style="background:#ff0000"></span>Rote Linie = Schneiden<br><span class="swatch" style="background:#000;outline:1px solid #777"></span>Schwarze Fläche = Gravieren</p></div>
+</div>
+
+<figure>
+<img src="beispiel/schnittplan-staedtekugeln.png" alt="Schnittplan: rote Schnittlinien und graue Gravurflächen der drei Städtekugeln" width="1400" height="578" style="background:#fff">
+<figcaption>So sieht eine fertige Laserdatei aus: rot wird geschnitten, grau (in der Datei schwarz) wird graviert.</figcaption>
+</figure>
+
+<div class="contact">
+<h2>Eine Idee für den Unterricht?</h2>
+Du willst etwas für ein Fach oder ein Projekt lasern? Schreib Herrn Mühlhaus über Sdui.
+</div>
+
+<footer>Basis-Prompt und Beispielbilder: Herr Mühlhaus · Lizenz <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de">CC BY-NC-SA 4.0</a></footer>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click', async function(){
+  var t = document.getElementById('prompt').innerText, b = this;
+  try { await navigator.clipboard.writeText(t); }
+  catch(e){ var r=document.createRange(); r.selectNodeContents(document.getElementById('prompt')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+  b.textContent='Kopiert ✓'; setTimeout(function(){b.textContent='Prompt kopieren';},1800);
+});
+</script>
+</body>
+</html>
