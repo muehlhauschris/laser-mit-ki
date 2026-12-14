@@ -4,8 +4,7 @@ Basis-Prompt und Anleitung, mit denen Schülerinnen und Schüler eigene Holz-Orn
 
 **Webseite:** https://muehlhauschris.github.io/laser-mit-ki/
 
-- `basis-prompt.md` – der Prompt zum Ausfüllen und Kopieren
-- `index.html` – die Webseite (GitHub Pages)
+- `index.html` – die Webseite mit dem Basis-Prompt zum Kopieren (GitHub Pages)
 - `beispiel/` – Vorschau und Schnittplan der Städtekugeln als Beispiel
 
 Gelasert wird nur zusammen mit einer Lehrkraft. Eine Idee für den Unterricht? Schreib Herrn Mühlhaus über Sdui.

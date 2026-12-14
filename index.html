@@ -56,7 +56,7 @@ a{color:var(--wood)}
 
 <h2>So gehst du vor</h2>
 <ol class="steps">
-<li><b>Prompt holen</b><span>Kopiere den Basis-Prompt unten oder lade ihn als Datei herunter.</span></li>
+<li><b>Prompt holen</b><span>Kopiere den Basis-Prompt unten mit einem Klick.</span></li>
 <li><b>Ausfüllen und starten</b><span>Trag Motiv, Form, Text, Größe und Material ein. Füge alles in eine KI ein, gern mit einem Foto als Vorlage.</span></li>
 <li><b>KI zeichnet</b><span>Du bekommst eine SVG-Laserdatei und ein PNG-Vorschaubild.</span></li>
 <li><b>Prüfen und nachbessern</b><span>Sag der KI einfach, was nicht passt: „Die Burg muss höher.“ „Mehr Gravur.“</span></li>
@@ -65,11 +65,11 @@ a{color:var(--wood)}
 
 <h2>Der Basis-Prompt</h2>
 <div class="promptbox">
-<div class="bar"><small>Felder in [eckigen Klammern] ausfüllen</small>
-<div><button id="copy" type="button">Prompt kopieren</button> <a class="btn" href="basis-prompt.md" download>Als Datei</a></div></div>
+<div class="bar"><small>Kopieren, einfügen, Felder in [eckigen Klammern] ausfüllen</small>
+<button id="copy" type="button">Prompt kopieren</button></div>
 <pre id="prompt">Du bist mein Design-Assistent für Laserschneiden. Entwirf ein Holz-Ornament für einen Laser (Schneiden + Gravieren).
 
-**Mein Vorhaben**
+Mein Vorhaben
 - Motiv: [z. B. Stadtsilhouette meiner Stadt mit den 3–5 bekanntesten Gebäuden]
 - Form / Rahmen: [z. B. Weihnachtskugel mit Öse | Stern | Kreis | Herz | frei]
 - Text als Gravur: [z. B. „Roth · Xmas 2026“ – oder: kein Text]
@@ -77,29 +77,29 @@ a{color:var(--wood)}
 - Material: [z. B. 3 mm Pappelsperrholz / Basswood]
 - Foto oder Skizze als Vorlage: [ja, lade ich hoch | nein]
 
-**Was du lieferst**
-1. Eine **Laserdatei als SVG**. Maße im SVG-Kopf in Millimetern, die Datei in Originalgröße.
+Was du lieferst
+1. Eine Laserdatei als SVG. Maße im SVG-Kopf in Millimetern, die Datei in Originalgröße.
    - Schnittlinien: nur Konturen, Strichfarbe Rot (#FF0000), Strichstärke 0,1 mm, keine Füllung.
    - Gravur: geschlossene Flächen, schwarz gefüllt (#000000). Text in Pfade umwandeln, damit keine Schriftart nötig ist.
-2. Ein **Vorschaubild als PNG**, das zeigt, wie das fertige Holzteil aussieht (Holzoptik, gravierte Stellen dunkler).
-3. Eine **kurze Liste**: Was ist drauf? Wo hast du vereinfacht?
+2. Ein Vorschaubild als PNG, das zeigt, wie das fertige Holzteil aussieht (Holzoptik, gravierte Stellen dunkler).
+3. Eine kurze Liste: Was ist drauf? Wo hast du vereinfacht?
 
-**Regeln für die Laserdatei**
-- Das Teil ist **ein zusammenhängendes Stück**. Alles hängt am Rahmen oder am Boden. Frei schwebende Elemente (z. B. Sterne) bekommen mindestens 1 mm breite Stege.
-- **Kleinste Ausschnitte** (Fenster usw.) mindestens 1,0 mm breit, **dünnste Stege** mindestens 1,0 mm (bei 3 mm Holz).
+Regeln für die Laserdatei
+- Das Teil ist ein zusammenhängendes Stück. Alles hängt am Rahmen oder am Boden. Frei schwebende Elemente (z. B. Sterne) bekommen mindestens 1 mm breite Stege.
+- Kleinste Ausschnitte (Fenster usw.) mindestens 1,0 mm breit, dünnste Stege mindestens 1,0 mm (bei 3 mm Holz).
 - Keine nadelfeinen Spitzen: Turm- und Sternspitzen stumpf oder mit kleiner Kugel enden lassen.
 - Ausschnitte mit Innenteil (wie bei „O“, „A“, „6“) fallen heraus. Text deshalb gravieren, nicht schneiden.
 - Aufhängung: Loch mindestens 4 mm, rundherum mindestens 2 mm Material.
 - Keine doppelten Linien, keine offenen Konturen.
 
-**Gestaltung**
+Gestaltung
 - Wenn du im Internet suchen kannst: Wahrzeichen nachschlagen und so stilisieren, dass man sie erkennt. Höhen wie in der echten Silhouette – was in echt am höchsten wirkt, ist auch im Entwurf am höchsten.
 - Eigenes Design: keine Logos, Marken, Comicfiguren und keine kopierten fremden Vorlagen.
 - Gravur sparsam als Detail einsetzen, z. B. Fachwerk, Dachziegel, Wasserwellen.
 
-**Arbeitsweise**
+Arbeitsweise
 - Wenn du Code ausführen kannst: Zeichne mit Code. Prüfe automatisch, ob das Teil zusammenhängt und ob alle Stege und Ausschnitte mindestens 1 mm haben. Sag mir das Ergebnis.
-- Wenn du keinen Code ausführen kannst: Gib den SVG-Code vollständig aus, damit ich ihn als `.svg` speichern kann.
+- Wenn du keinen Code ausführen kannst: Gib den SVG-Code vollständig aus, damit ich ihn als .svg speichern kann.
 - Frag nur nach, wenn etwas Wichtiges fehlt. Danach verbessern wir Schritt für Schritt (z. B. „Burg höher“, „Fenster größer“, „mehr Gravur“).</pre>
 </div>
 
